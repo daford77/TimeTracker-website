@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.fordapps.TimeTracker",
+      "sha256_cert_fingerprints": [
+        "AB:7D:3C:DE:36:17:31:B2:11:F5:BB:C1:FB:11:9F:82:AF:2F:97:86:B4:26:D8:CF:F6:26:C5:A8:88:4B:F8:17",
+        "FA:C6:17:45:DC:09:03:78:6F:B9:ED:E6:2A:96:2B:39:9F:73:48:F0:BB:6F:89:9B:83:32:66:75:91:03:3B:9C"
+      ]
+    }
+  }
+]
