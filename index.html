@@ -1,0 +1,267 @@
+<!DOCTYPE html><html><head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Rental Time Tracker web app.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Rental Time Tracker">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>Rental Time Tracker</title>
+  <link rel="manifest" href="manifest.json">
+  <style id="splash-screen-style">
+    html {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      min-height: 100%;
+      background-color: #1565C0;
+          background-size: 100% 100%;
+    }
+
+    .center {
+      margin: 0;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      -ms-transform: translate(-50%, -50%);
+      transform: translate(-50%, -50%);
+    }
+
+    .contain {
+      display:block;
+      width:100%; height:100%;
+      object-fit: contain;
+    }
+
+    .stretch {
+      display:block;
+      width:100%; height:100%;
+    }
+
+    .cover {
+      display:block;
+      width:100%; height:100%;
+      object-fit: cover;
+    }
+
+    .bottom {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      -ms-transform: translate(-50%, 0);
+      transform: translate(-50%, 0);
+    }
+
+    .bottomLeft {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+    }
+
+    .bottomRight {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+    }
+  </style>
+  <script id="splash-screen-script">
+    function removeSplashFromWeb() {
+      document.getElementById("splash")?.remove();
+      document.getElementById("splash-branding")?.remove();
+      document.body.style.background = "transparent";
+    }
+  </script>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+</head>
+<body>
+  <picture id="splash">
+      <source srcset="splash/img/light-1x.png 1x, splash/img/light-2x.png 2x, splash/img/light-3x.png 3x, splash/img/light-4x.png 4x" media="(prefers-color-scheme: light)">
+      <source srcset="splash/img/dark-1x.png 1x, splash/img/dark-2x.png 2x, splash/img/dark-3x.png 3x, splash/img/dark-4x.png 4x" media="(prefers-color-scheme: dark)">
+      <img class="center" aria-hidden="true" src="splash/img/light-1x.png" alt="">
+  </picture>
+  <!--
+    You can customize the "flutter_bootstrap.js?v=180" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(registrations) {
+        for (let registration of registrations) {
+          const scriptUrl = (registration.active && registration.active.scriptURL) || '';
+          if (!scriptUrl.endsWith('push_sw.js')) {
+            registration.unregister();
+          }
+        }
+      });
+      if ('caches' in window) {
+        caches.keys().then(function(names) {
+          for (let name of names) {
+            caches.delete(name);
+          }
+        });
+      }
+    }
+
+    window.wiseLandlordSubscribeWebPush = async function(vapidPublicKey) {
+      if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+        return null;
+      }
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted') return null;
+      const reg = await navigator.serviceWorker.register('push_sw.js');
+      await navigator.serviceWorker.ready;
+      const padding = '='.repeat((4 - vapidPublicKey.length % 4) % 4);
+      const base64 = (vapidPublicKey + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const rawData = window.atob(base64);
+      const outputArray = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; ++i) {
+        outputArray[i] = rawData.charCodeAt(i);
+      }
+      const sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: outputArray
+      });
+      return JSON.stringify(sub.toJSON());
+    };
+
+    (function() {
+      const DB_NAME = 'WiseLandlordOfflineDb';
+      const STORE_NAME = 'kv_store';
+      let dbPromise = null;
+
+      function openDb() {
+        if (!('indexedDB' in window)) return Promise.resolve(null);
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise((resolve) => {
+          try {
+            const req = window.indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = function(ev) {
+              const db = ev.target.result;
+              if (!db.objectStoreNames.contains(STORE_NAME)) {
+                db.createObjectStore(STORE_NAME);
+              }
+            };
+            req.onsuccess = function(ev) { resolve(ev.target.result); };
+            req.onerror = function() { resolve(null); };
+          } catch (_) {
+            resolve(null);
+          }
+        });
+        return dbPromise;
+      }
+
+      window.wiseLandlordIdbGet = async function(key) {
+        const db = await openDb();
+        if (!db) return null;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const req = tx.objectStore(STORE_NAME).get(key);
+            req.onsuccess = function() {
+              resolve(typeof req.result === 'string' ? req.result : null);
+            };
+            req.onerror = function() { resolve(null); };
+          } catch (_) {
+            resolve(null);
+          }
+        });
+      };
+
+      window.wiseLandlordIdbPut = async function(key, value) {
+        const db = await openDb();
+        if (!db) return false;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            const req = tx.objectStore(STORE_NAME).put(value, key);
+            req.onsuccess = function() { resolve(true); };
+            req.onerror = function() { resolve(false); };
+          } catch (_) {
+            resolve(false);
+          }
+        });
+      };
+
+      window.wiseLandlordIdbDelete = async function(key) {
+        const db = await openDb();
+        if (!db) return false;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            const req = tx.objectStore(STORE_NAME).delete(key);
+            req.onsuccess = function() { resolve(true); };
+            req.onerror = function() { resolve(false); };
+          } catch (_) {
+            resolve(false);
+          }
+        });
+      };
+
+      window.wiseLandlordRegisterOnlineListener = function(callback) {
+        window.addEventListener('online', function() {
+          try { callback(); } catch (_) {}
+        });
+      };
+
+      window.wiseLandlordDownloadBytes = function(fileName, mimeType, base64Data) {
+        try {
+          const bin = window.atob(base64Data);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) {
+            bytes[i] = bin.charCodeAt(i);
+          }
+          const blob = new Blob([bytes], { type: mimeType || 'application/octet-stream' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fileName || 'download.bin';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+          return true;
+        } catch (_) {
+          return false;
+        }
+      };
+
+      window.wiseLandlordSetDocumentTitle = function(title) {
+        try {
+          if (title && typeof title === 'string') {
+            document.title = title;
+          }
+        } catch (_) {}
+      };
+    })();
+  </script>
+  <script src="flutter_bootstrap.js?v=180" async=""></script>
+
+
+</body></html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opening WiseLandlord Android App...</title>
+</head>
+<body style="font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:24px;display:flex;align-items:center;justify-content:center;min-height:85vh;">
+  <div style="max-width:420px;width:100%;background:#ffffff;border:1px solid #cbd5e1;border-radius:14px;padding:24px;text-align:center;box-shadow:0 4px 16px rgba(15,23,42,0.06);">
+    <div style="font-size:36px;margin-bottom:8px;">&#128241;</div>
+    <h1 style="font-size:19px;margin:0 0 8px 0;color:#0f172a;">Open in WiseLandlord App</h1>
+    <p style="font-size:14px;color:#475569;line-height:1.45;margin:0 0 20px 0;">
+      Launching the WiseLandlord Android app. If it does not open automatically, tap below:
+    </p>
+    <a id="openAppBtn" href="rentaltimetracker://open" style="display:block;background:#0f766e;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:13px 18px;border-radius:10px;margin-bottom:12px;">
+      &#128241; Open in Android App
+    </a>
+    <a id="openWebBtn" href="/" style="display:block;background:#f1f5f9;color:#1d4ed8;text-decoration:none;font-weight:600;font-size:14px;padding:11px 18px;border-radius:10px;">
+      &#127760; Continue on Website Instead
+    </a>
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search || '');
+      var rawRoute = params.get('route') || '';
+      if (!rawRoute && window.location.hash) {
+        rawRoute = window.location.hash.split('?')[0];
+      }
+      if (!rawRoute || rawRoute.indexOf('://') !== -1 || rawRoute.indexOf('//') === 0) {
+        rawRoute = '/dashboard';
+      }
+      var cleanRoute = '/' + rawRoute.replace(/^[#/]+/, '');
+      if (cleanRoute.toLowerCase() === '/financials/rent-roll') {
+        cleanRoute = '/rent-roll';
+      } else if (cleanRoute.toLowerCase() === '/vendor-portal') {
+        cleanRoute = '/work-orders';
+      } else if (cleanRoute.toLowerCase().indexOf('/open-app') === 0) {
+        cleanRoute = '/dashboard';
+      }
+      params.set('route', cleanRoute);
+      var qs = params.toString();
+      var webOrigin = window.location.hostname === 'api.thewiselandlord.com'
+        ? 'https://thewiselandlord.com'
+        : window.location.origin;
+      var webFallback = webOrigin + '/?' + qs + '#' + cleanRoute;
+      var intentUrl = 'intent://open?' + qs + '#Intent;scheme=rentaltimetracker;S.browser_fallback_url=' + encodeURIComponent(webFallback) + ';end';
+
+      var appBtn = document.getElementById('openAppBtn');
+      var webBtn = document.getElementById('openWebBtn');
+      if (appBtn) appBtn.href = intentUrl;
+      if (webBtn) webBtn.href = webFallback;
+
+      var ua = navigator.userAgent || '';
+      if (!/Android/i.test(ua)) {
+        window.location.replace(webFallback);
+        return;
+      }
+      try {
+        window.location.replace(intentUrl);
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
