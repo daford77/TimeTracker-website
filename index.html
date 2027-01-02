@@ -1,0 +1,395 @@
+<!DOCTYPE html><html><head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="TheWiseLandlord — Canadian Rental Property Operations, CRA Form T776 & Time Tracking.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="TheWiseLandlord">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>TheWiseLandlord — Property &amp; Rental Operations</title>
+  <link rel="manifest" href="manifest.json">
+  <style id="splash-screen-style">
+    html {
+      height: 100%;
+      color-scheme: light dark;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100%;
+      background-color: #1565C0;
+      background-size: 100% 100%;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-color: #0B1120;
+      }
+    }
+
+    .center {
+      margin: 0;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      -ms-transform: translate(-50%, -50%);
+      transform: translate(-50%, -50%);
+    }
+
+    .contain {
+      display:block;
+      width:100%; height:100%;
+      object-fit: contain;
+    }
+
+    .stretch {
+      display:block;
+      width:100%; height:100%;
+    }
+
+    .cover {
+      display:block;
+      width:100%; height:100%;
+      object-fit: cover;
+    }
+
+    .bottom {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      -ms-transform: translate(-50%, 0);
+      transform: translate(-50%, 0);
+    }
+
+    .bottomLeft {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+    }
+
+    .bottomRight {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+    }
+  </style>
+  <script id="splash-screen-script">
+    function removeSplashFromWeb() {
+      document.getElementById("splash")?.remove();
+      document.getElementById("splash-branding")?.remove();
+      document.body.style.background = "transparent";
+    }
+  </script>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+</head>
+<body>
+  <picture id="splash">
+      <source srcset="splash/img/light-1x.png 1x, splash/img/light-2x.png 2x, splash/img/light-3x.png 3x, splash/img/light-4x.png 4x" media="(prefers-color-scheme: light)">
+      <source srcset="splash/img/dark-1x.png 1x, splash/img/dark-2x.png 2x, splash/img/dark-3x.png 3x, splash/img/dark-4x.png 4x" media="(prefers-color-scheme: dark)">
+      <img class="center" aria-hidden="true" src="splash/img/light-1x.png" alt="">
+  </picture>
+  <!--
+    You can customize the "flutter_bootstrap.js?v=205" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script>
+    (function() {
+      const WL_BUILD_CACHE_VERSION = '2.0.205';
+      const WL_CACHE_VERSION_KEY = 'wl_pwa_cache_version';
+      let previousVersion = null;
+      try {
+        previousVersion = window.localStorage.getItem(WL_CACHE_VERSION_KEY);
+      } catch (_) {}
+
+      const versionChanged = previousVersion !== WL_BUILD_CACHE_VERSION;
+      if (previousVersion && versionChanged) {
+        window.wlPwaUpdatedFromVersion = previousVersion;
+        window.wlPwaUpdatedToVersion = WL_BUILD_CACHE_VERSION;
+      }
+
+      if ('serviceWorker' in navigator && versionChanged) {
+        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+          for (let registration of registrations) {
+            const scriptUrl = (registration.active && registration.active.scriptURL) || '';
+            if (!scriptUrl.endsWith('push_sw.js')) {
+              registration.unregister();
+            }
+          }
+        });
+      }
+      if ('caches' in window && versionChanged) {
+        caches.keys().then(function(names) {
+          for (let name of names) {
+            caches.delete(name);
+          }
+        }).finally(function() {
+          try {
+            window.localStorage.setItem(WL_CACHE_VERSION_KEY, WL_BUILD_CACHE_VERSION);
+          } catch (_) {}
+        });
+      } else if (versionChanged) {
+        try {
+          window.localStorage.setItem(WL_CACHE_VERSION_KEY, WL_BUILD_CACHE_VERSION);
+        } catch (_) {}
+      }
+    })();
+
+    window.wiseLandlordSubscribeWebPush = async function(vapidPublicKey) {
+      if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+        return null;
+      }
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted') return null;
+      const reg = await navigator.serviceWorker.register('push_sw.js');
+      await navigator.serviceWorker.ready;
+      const padding = '='.repeat((4 - vapidPublicKey.length % 4) % 4);
+      const base64 = (vapidPublicKey + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const rawData = window.atob(base64);
+      const outputArray = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; ++i) {
+        outputArray[i] = rawData.charCodeAt(i);
+      }
+      const sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: outputArray
+      });
+      return JSON.stringify(sub.toJSON());
+    };
+
+    (function() {
+      const DB_NAME = 'WiseLandlordOfflineDb';
+      const DB_VERSION = 2;
+      const STORE_NAME = 'kv_store';
+      const ENTITY_ROWS_STORE = 'entity_rows';
+      const OUTBOX_STORE = 'sync_v2_outbox';
+      const BASE_SNAPSHOTS_STORE = 'sync_base_snapshots';
+      const ALL_STORES = [
+        STORE_NAME,
+        ENTITY_ROWS_STORE,
+        OUTBOX_STORE,
+        BASE_SNAPSHOTS_STORE
+      ];
+      let dbPromise = null;
+
+      function openDb() {
+        if (!('indexedDB' in window)) return Promise.resolve(null);
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise((resolve) => {
+          try {
+            const req = window.indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = function(ev) {
+              const db = ev.target.result;
+              for (let i = 0; i < ALL_STORES.length; i++) {
+                const name = ALL_STORES[i];
+                if (!db.objectStoreNames.contains(name)) {
+                  db.createObjectStore(name);
+                }
+              }
+            };
+            req.onsuccess = function(ev) {
+              const db = ev.target.result;
+              db.onversionchange = function() {
+                try { db.close(); } catch (_) {}
+                dbPromise = null;
+              };
+              resolve(db);
+            };
+            req.onerror = function() {
+              dbPromise = null;
+              resolve(null);
+            };
+            req.onblocked = function() {
+              dbPromise = null;
+              resolve(null);
+            };
+          } catch (_) {
+            dbPromise = null;
+            resolve(null);
+          }
+        });
+        return dbPromise;
+      }
+
+      async function idbStoreGet(storeName, key) {
+        const db = await openDb();
+        if (!db || !db.objectStoreNames.contains(storeName)) return null;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(storeName, 'readonly');
+            const req = tx.objectStore(storeName).get(key);
+            req.onsuccess = function() {
+              resolve(typeof req.result === 'string' ? req.result : null);
+            };
+            req.onerror = function() { resolve(null); };
+          } catch (_) {
+            resolve(null);
+          }
+        });
+      }
+
+      async function idbStorePut(storeName, key, value) {
+        const db = await openDb();
+        if (!db || !db.objectStoreNames.contains(storeName)) return false;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(storeName, 'readwrite');
+            const req = tx.objectStore(storeName).put(value, key);
+            req.onsuccess = function() { resolve(true); };
+            req.onerror = function() { resolve(false); };
+          } catch (_) {
+            resolve(false);
+          }
+        });
+      }
+
+      async function idbStoreDelete(storeName, key) {
+        const db = await openDb();
+        if (!db || !db.objectStoreNames.contains(storeName)) return false;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(storeName, 'readwrite');
+            const req = tx.objectStore(storeName).delete(key);
+            req.onsuccess = function() { resolve(true); };
+            req.onerror = function() { resolve(false); };
+          } catch (_) {
+            resolve(false);
+          }
+        });
+      }
+
+      async function idbStoreClear(storeName) {
+        const db = await openDb();
+        if (!db || !db.objectStoreNames.contains(storeName)) return false;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(storeName, 'readwrite');
+            const req = tx.objectStore(storeName).clear();
+            req.onsuccess = function() { resolve(true); };
+            req.onerror = function() { resolve(false); };
+          } catch (_) {
+            resolve(false);
+          }
+        });
+      }
+
+      async function idbStoreGetAll(storeName, prefix) {
+        const db = await openDb();
+        if (!db || !db.objectStoreNames.contains(storeName)) return null;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(storeName, 'readonly');
+            const os = tx.objectStore(storeName);
+            const entries = [];
+            const range = (typeof prefix === 'string' && prefix.length > 0 && 'IDBKeyRange' in window)
+              ? IDBKeyRange.bound(prefix, prefix + '\uffff', false, false)
+              : null;
+            const req = range ? os.openCursor(range) : os.openCursor();
+            req.onsuccess = function(ev) {
+              const cursor = ev.target.result;
+              if (cursor) {
+                const k = String(cursor.key || '');
+                if (!prefix || k.indexOf(prefix) === 0) {
+                  if (typeof cursor.value === 'string') {
+                    entries.push({ key: k, value: cursor.value });
+                  }
+                }
+                cursor.continue();
+              } else {
+                resolve(JSON.stringify(entries));
+              }
+            };
+            req.onerror = function() { resolve(null); };
+          } catch (_) {
+            resolve(null);
+          }
+        });
+      }
+
+      window.wiseLandlordIdbGet = function(key) {
+        return idbStoreGet(STORE_NAME, key);
+      };
+
+      window.wiseLandlordIdbPut = function(key, value) {
+        return idbStorePut(STORE_NAME, key, value);
+      };
+
+      window.wiseLandlordIdbDelete = function(key) {
+        return idbStoreDelete(STORE_NAME, key);
+      };
+
+      window.wiseLandlordIdbClear = function() {
+        return idbStoreClear(STORE_NAME);
+      };
+
+      window.wiseLandlordIdbStoreGet = idbStoreGet;
+      window.wiseLandlordIdbStorePut = idbStorePut;
+      window.wiseLandlordIdbStoreDelete = idbStoreDelete;
+      window.wiseLandlordIdbStoreClear = idbStoreClear;
+      window.wiseLandlordIdbStoreGetAll = idbStoreGetAll;
+
+      window.wiseLandlordRegisterOnlineListener = function(callback) {
+        window.addEventListener('online', function() {
+          try { callback(); } catch (_) {}
+        });
+      };
+
+      window.wiseLandlordDownloadBytes = function(fileName, mimeType, base64Data) {
+        try {
+          const bin = window.atob(base64Data);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) {
+            bytes[i] = bin.charCodeAt(i);
+          }
+          const blob = new Blob([bytes], { type: mimeType || 'application/octet-stream' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fileName || 'download.bin';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+          return true;
+        } catch (_) {
+          return false;
+        }
+      };
+
+      window.wiseLandlordSetDocumentTitle = function(title) {
+        try {
+          if (title && typeof title === 'string') {
+            document.title = title;
+          }
+        } catch (_) {}
+      };
+    })();
+  </script>
+  <script src="flutter_bootstrap.js?v=205" async=""></script>
+
+
+</body></html>

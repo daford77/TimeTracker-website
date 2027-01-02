@@ -1,0 +1,183 @@
+((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
+$__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,C,B={
+ftL(d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u){return new B.kJ(t,p,q,u,s,h,f,l,e,n,o,g,d,r)},
+ftM(a5){var x,w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g="occupancyId",f="OccupancyId",e="monthlyRent",d="MonthlyRent",a0="collectedRentToDate",a1="CollectedRentToDate",a2=new B.bC2(),a3=J.ac(a5),a4=a3.h(a5,"unitId")
+a4=A.hm(a4==null?a3.h(a5,"UnitId"):a4)
+x=a3.h(a5,"propertyId")
+x=A.hm(x==null?a3.h(a5,"PropertyId"):x)
+w=a3.h(a5,"propertyName")
+if(w==null)w=a3.h(a5,"PropertyName")
+w=J.o(w==null?"Property":w)
+v=a3.h(a5,"unitName")
+if(v==null)v=a3.h(a5,"UnitName")
+v=J.o(v==null?"Unit":v)
+u=a3.h(a5,"tenantName")
+if(u==null)u=a3.h(a5,"TenantName")
+u=J.o(u==null?"Vacant":u)
+t=a3.h(a5,"isRented")
+if(t==null)t=a3.h(a5,"IsRented")
+if(t==null)t=a3.h(a5,"isOccupied")
+t=J.D(t==null?a3.h(a5,"IsOccupied"):t,!0)
+s=a3.h(a5,g)
+if((s==null?a3.h(a5,f):s)!=null){s=a3.h(a5,g)
+s=A.hm(s==null?a3.h(a5,f):s)}else s=null
+r=a3.h(a5,"baseRent")
+if(r==null)r=a3.h(a5,"BaseRent")
+if(r==null)r=a3.h(a5,e)
+r=A.cR(r==null?a3.h(a5,d):r)
+q=a3.h(a5,"marketRent")
+if(q==null)q=a3.h(a5,"MarketRent")
+if(q==null)q=a3.h(a5,e)
+q=A.cR(q==null?a3.h(a5,d):q)
+p=a3.h(a5,"balance")
+if(p==null)p=a3.h(a5,"Balance")
+if(p==null)p=a3.h(a5,"arrearsBalance")
+p=A.cR(p==null?a3.h(a5,"ArrearsBalance"):p)
+o=a3.h(a5,"paidThisMonth")
+if(o==null)o=a3.h(a5,"PaidThisMonth")
+if(o==null)o=a3.h(a5,a0)
+o=A.cR(o==null?a3.h(a5,a1):o)
+n=a3.h(a5,"paidYtd")
+if(n==null)n=a3.h(a5,"PaidYtd")
+if(n==null)n=a3.h(a5,a0)
+n=A.cR(n==null?a3.h(a5,a1):n)
+m=a3.h(a5,"lastPaymentDate")
+m=a2.$1(m==null?a3.h(a5,"LastPaymentDate"):m)
+l=a3.h(a5,"daysPastDue")
+l=A.hm(l==null?a3.h(a5,"DaysPastDue"):l)
+k=a3.h(a5,"agingBucket")
+if(k==null)k=a3.h(a5,"AgingBucket")
+k=J.o(k==null?"Current":k)
+j=a3.h(a5,"recommendedNoticeType")
+if(j==null)j=a3.h(a5,"RecommendedNoticeType")
+j=J.o(j==null?"":j)
+i=a3.h(a5,"leaseStartDate")
+i=a2.$1(i==null?a3.h(a5,"LeaseStartDate"):i)
+h=a3.h(a5,"leaseEndDate")
+return B.ftL(k,p,r,l,t,m,a2.$1(h==null?a3.h(a5,"LeaseEndDate"):h),i,q,s,o,n,x,w,j,u,a4,v)},
+ftN(d){var x,w,v,u,t,s,r,q,p,o,n,m="portfolioId",l="PortfolioId",k="propertyId",j="PropertyId",i="totalCollectedRentToDate",h="TotalCollectedRentToDate",g=J.ac(d),f=g.h(d,"items")
+if(f==null)f=g.h(d,"Items")
+x=A.a([],y.D)
+if(y.i.b(f))for(w=J.an(f),v=y.B,u=y.y,t=y.w,s=y.b;w.u();){r=w.gF(w)
+if(u.b(r))C.c.n(x,B.ftM(r))
+else if(v.b(r))C.c.n(x,B.ftM(A.aY(r,t,s)))}w=g.h(d,m)
+if((w==null?g.h(d,l):w)!=null){w=g.h(d,m)
+A.hm(w==null?g.h(d,l):w)}w=g.h(d,k)
+if((w==null?g.h(d,j):w)!=null){w=g.h(d,k)
+w=A.hm(w==null?g.h(d,j):w)}else w=null
+v=g.h(d,"totalUnits")
+v=A.hm(v==null?g.h(d,"TotalUnits"):v)
+u=g.h(d,"occupiedUnits")
+u=A.hm(u==null?g.h(d,"OccupiedUnits"):u)
+t=g.h(d,"delinquentUnits")
+t=A.hm(t==null?g.h(d,"DelinquentUnits"):t)
+s=g.h(d,"totalScheduledMonthlyRent")
+if(s==null)s=g.h(d,"TotalScheduledMonthlyRent")
+if(s==null)s=g.h(d,"totalMonthlyScheduledRent")
+s=A.cR(s==null?g.h(d,"TotalMonthlyScheduledRent"):s)
+q=g.h(d,"totalCollectedThisMonth")
+if(q==null)q=g.h(d,"TotalCollectedThisMonth")
+if(q==null)q=g.h(d,i)
+q=A.cR(q==null?g.h(d,h):q)
+p=g.h(d,"totalCollectedYtd")
+if(p==null)p=g.h(d,"TotalCollectedYtd")
+if(p==null)p=g.h(d,i)
+p=A.cR(p==null?g.h(d,h):p)
+o=g.h(d,"totalArrears")
+if(o==null)o=g.h(d,"TotalArrears")
+if(o==null)o=g.h(d,"totalArrearsBalance")
+o=A.cR(o==null?g.h(d,"TotalArrearsBalance"):o)
+n=g.h(d,"arrearsByBucket")
+return new B.a1p(w,v,u,t,s,q,p,o,A.Nj(n==null?g.h(d,"ArrearsByBucket"):n),x)},
+aBz(d,e){var x=0,w=A.j(y.q),v,u=2,t=[],s,r,q,p,o,n,m,l
+var $async$aBz=A.e(function(f,g){if(f===1){t.push(g)
+x=u}for(;;)switch(x){case 0:n=y.w
+m=A.C(n,n)
+if(d>0)m.k(0,"portfolioId",C.r.t(d))
+if(e!=null&&e>0)m.k(0,"propertyId",C.r.t(e))
+p=A.e5(null,null,null,null,null,null,m,null,null).f
+if(p==null)p=""
+s=p.length===0?"/api/v1/reports/rent-roll":"/api/v1/reports/rent-roll?"+p
+u=4
+x=7
+return A.b($.lw().a7(0,s),$async$aBz)
+case 7:r=g
+if(r.b===200){m=r
+m=A.M(A.L(m.e)).v(0,m.w).length!==0}else m=!1
+if(m){m=r
+q=C.A.J(0,A.M(A.L(m.e)).v(0,m.w),null)
+if(y.y.b(q)){n=B.ftN(q)
+v=n
+x=1
+break}else if(y.B.b(q)){n=B.ftN(A.aY(q,n,y.b))
+v=n
+x=1
+break}}u=2
+x=6
+break
+case 4:u=3
+l=t.pop()
+x=6
+break
+case 3:x=2
+break
+case 6:v=null
+x=1
+break
+case 1:return A.h(v,w)
+case 2:return A.f(t.at(-1),w)}})
+return A.i($async$aBz,w)},
+kJ:function kJ(d,e,f,g,h,i,j,k,l,m,n,o,p,q){var _=this
+_.a=d
+_.b=e
+_.c=f
+_.d=g
+_.e=h
+_.f=i
+_.w=j
+_.x=k
+_.y=l
+_.z=m
+_.Q=n
+_.at=o
+_.ax=p
+_.ay=q},
+bC2:function bC2(){},
+a1p:function a1p(d,e,f,g,h,i,j,k,l,m){var _=this
+_.b=d
+_.c=e
+_.d=f
+_.e=g
+_.f=h
+_.r=i
+_.w=j
+_.x=k
+_.y=l
+_.z=m}},D
+J=c[1]
+A=c[0]
+C=c[2]
+B=a.updateHolder(c[23],B)
+D=c[38]
+B.kJ.prototype={
+gaS(){return this.a},
+gai(){return this.b},
+gbw(d){return this.c},
+gbF(){return this.d},
+gEU(){return this.w}}
+B.a1p.prototype={
+gai(){return this.b}}
+var z=a.updateTypes([])
+B.bC2.prototype={
+$1(d){if(d==null)return null
+return A.bY(J.o(d))},
+$S:2459};(function inheritance(){var x=a.inheritMany,w=a.inherit
+x(A.aC,[B.kJ,B.a1p])
+w(B.bC2,A.iQ)})()
+var y={D:A.b2("a5<kJ>"),i:A.b2("U<@>"),y:A.b2("Q<m,@>"),B:A.b2("Q<@,@>"),w:A.b2("m"),b:A.b2("@"),q:A.b2("a1p?")};(function constants(){var x=a.makeConstList
+D.HN=new A.ud(C.aT,null)
+D.dIr=new A.d("Heating Oil / Waste",null,null,null,null,null,null,null,null,null,null)
+D.VZ=new A.V("Heating Oil / Waste",D.dIr,C.S,null,A.b2("V<m>"))
+D.csg=x([],y.D)
+D.ati=new A.d("Record Payment",null,null,null,null,null,null,null,null,null,null)})()};
+(a=>{a["tUVH6mKp+0vqYdvBEQuJU8+KFe4="]=a.current})($__dart_deferred_initializers__);
